@@ -1,0 +1,19 @@
+{
+  "name": "goalwrighte",
+  "version": "0.1.0",
+  "description": "QA for teams that don't have QA: check what you just built in a real browser with plain-language Goals.",
+  "author": { "name": "Goalwrighte", "url": "https://app.goalwrighte.com" },
+  "homepage": "https://app.goalwrighte.com",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Goalwrighte",
+    "shortDescription": "Check features in a real browser with plain-language Goals",
+    "longDescription": "Describe a user journey in plain language or Gherkin. Goalwrighte's agent walks it in a real browser on your Site and reports what it saw, step by step. You decide whether it passed.",
+    "developerName": "Goalwrighte",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://app.goalwrighte.com",
+    "defaultPrompt": ["Check the feature I just built on my Site with Goalwrighte"]
+  }
+}

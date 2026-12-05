@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "goalwrighte": {
+      "type": "http",
+      "url": "https://app.goalwrighte.com/mcp"
+    }
+  }
+}

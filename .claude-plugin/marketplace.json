@@ -1,0 +1,16 @@
+{
+  "name": "goalwrighte",
+  "owner": {
+    "name": "Goalwrighte"
+  },
+  "metadata": {
+    "description": "Goalwrighte's plugins: browser QA with plain-language Goals."
+  },
+  "plugins": [
+    {
+      "name": "goalwrighte",
+      "source": "./plugins/goalwrighte",
+      "description": "Check what you just built in a real browser with plain-language Goals."
+    }
+  ]
+}

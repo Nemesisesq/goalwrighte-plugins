@@ -1,0 +1,12 @@
+{
+  "name": "goalwrighte",
+  "interface": { "displayName": "Goalwrighte" },
+  "plugins": [
+    {
+      "name": "goalwrighte",
+      "source": { "source": "local", "path": "./plugins/goalwrighte" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}
