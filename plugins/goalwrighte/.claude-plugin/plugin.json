@@ -1,6 +1,6 @@
 {
   "name": "goalwrighte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "QA for teams that don't have QA: check what you just built in a real browser with plain-language Goals.",
   "author": { "name": "Goalwrighte", "url": "https://app.goalwrighte.com" },
   "homepage": "https://app.goalwrighte.com",
