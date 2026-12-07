@@ -19,10 +19,11 @@ A browser opens and they choose a Workspace. Accounts start free at https://app.
 
 ## Check a feature
 
-1. `list_sites` and pick the Site for the app. Runs need a public origin with Origin proof
-   verified.
-   - No Site yet: `add_site` with the origin (Owner only), publish its token as the TXT record
-     or the well-known file it names, then `check_origin_proof`.
+1. `list_sites` and pick the Site for the app. Runs need a public origin.
+   - No Site yet: `add_site` with the origin (Owner only). Until its Origin proof is verified,
+     the Site gets 3 read-only Runs: public pages only, no forms sent, no sign-in.
+   - For full Runs, with forms and sign-in, publish the Site's token as the TXT record or the
+     well-known file it names, then `check_origin_proof`.
    - The app only runs on localhost: it needs a public URL first (a deploy, preview URL or
      tunnel). Say so instead of guessing.
    - Just trying Goalwrighte: `try_sample_site` adds a ready sample Site with one Goal.
