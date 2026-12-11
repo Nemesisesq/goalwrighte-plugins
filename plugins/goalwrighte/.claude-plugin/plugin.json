@@ -1,8 +1,11 @@
 {
   "name": "goalwrighte",
-  "version": "0.1.1",
+  "displayName": "Goalwrighte",
+  "version": "0.2.0",
   "description": "QA for teams that don't have QA: check what you just built in a real browser with plain-language Goals.",
-  "author": { "name": "Goalwrighte", "url": "https://app.goalwrighte.com" },
+  "author": { "name": "Goalwrighte", "email": "support@goalwrighte.com", "url": "https://app.goalwrighte.com" },
   "homepage": "https://app.goalwrighte.com",
+  "repository": "https://github.com/Nemesisesq/goalwrighte-plugins",
+  "license": "MIT",
   "keywords": ["qa", "uat", "testing", "browser", "acceptance"]
 }
