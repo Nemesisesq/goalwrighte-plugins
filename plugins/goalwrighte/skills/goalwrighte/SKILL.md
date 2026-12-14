@@ -14,8 +14,9 @@ If a tool answers 401, the person hasn't signed in yet. Tell them how:
 
 - Claude Code: run `/mcp`, choose `goalwrighte`, then Authenticate.
 - Codex: run `codex mcp login goalwrighte`.
+- Antigravity: the sign-in page opens when the plugin's MCP server connects.
 
-A browser opens and they choose a Workspace. Accounts start free at https://app.goalwrighte.com.
+A browser opens, where they sign in or create an account and choose a Workspace.
 
 ## Check a feature
 

@@ -2,7 +2,18 @@
   "mcpServers": {
     "goalwrighte": {
       "type": "http",
-      "url": "https://app.goalwrighte.com/mcp"
+      "url": "https://app.goalwrighte.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.goalwrighte.com/oauth/authorize",
+            "tokenUrl": "https://app.goalwrighte.com/oauth/token",
+            "registrationUrl": "https://app.goalwrighte.com/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }

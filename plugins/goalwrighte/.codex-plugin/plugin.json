@@ -1,19 +1,94 @@
 {
   "name": "goalwrighte",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "QA for teams that don't have QA: check what you just built in a real browser with plain-language Goals.",
-  "author": { "name": "Goalwrighte", "url": "https://app.goalwrighte.com" },
+  "author": { "name": "Goalwrighte", "email": "support@goalwrighte.com", "url": "https://app.goalwrighte.com" },
   "homepage": "https://app.goalwrighte.com",
+  "repository": "https://github.com/Nemesisesq/goalwrighte-plugins",
+  "license": "MIT",
+  "keywords": ["qa", "uat", "testing", "browser", "acceptance"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Goalwrighte",
-    "shortDescription": "Check features in a real browser with plain-language Goals",
-    "longDescription": "Describe a user journey in plain language or Gherkin. Goalwrighte's agent walks it in a real browser on your Site and reports what it saw, step by step. You decide whether it passed.",
+    "shortDescription": "Plain-language browser QA",
+    "longDescription": "Describe a user journey in plain language or Gherkin. Goalwrighte's agent walks it in a real browser on your Site and reports what it saw, step by step. You decide whether it passed. For people who build web apps and want a user's view of a change. Your app needs a public URL, and Goals that send forms or sign in need proof that you control the Site.",
     "developerName": "Goalwrighte",
     "category": "Developer Tools",
-    "capabilities": ["Interactive", "Write"],
+    "capabilities": ["Run browser checks", "Write Goals", "Read Run evidence"],
     "websiteURL": "https://app.goalwrighte.com",
-    "defaultPrompt": ["Check the feature I just built on my Site with Goalwrighte"]
+    "supportURL": "https://app.goalwrighte.com/support",
+    "privacyPolicyURL": "https://app.goalwrighte.com/privacy",
+    "termsOfServiceURL": "https://app.goalwrighte.com/terms",
+    "defaultPrompt": [
+      "Try Goalwrighte's sample Site and show me what the Run saw",
+      "Check the sign-up flow on my Site with Goalwrighte",
+      "Why did my last Goalwrighte Run fail?"
+    ],
+    "brandColor": "#2F5BEA",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Add the sample Site",
+              "prompt": "Add Goalwrighte's sample Site to my Workspace and list its Goals.",
+              "tools_triggered": "try_sample_site, list_goals",
+              "expected_behavior": "Answers with the sample flight shop Site and its ready Goal. Asking again answers the same Site, not a second one."
+            },
+            {
+              "description": "Run a Goal and report what it saw",
+              "prompt": "Run the Goal on my sample Site and tell me what the Run saw.",
+              "tools_triggered": "list_sites, list_goals, start_run, read_run",
+              "expected_behavior": "Starts one Run, reads it until it finishes, reports its Result and gives the Run's link. It doesn't claim that a person verified the Result."
+            },
+            {
+              "description": "Write a new Goal",
+              "prompt": "On my sample Site, write a Goal that checks the home page shows a flight search form. Don't run it.",
+              "tools_triggered": "list_sites, list_goals, write_goal",
+              "expected_behavior": "Saves one Goal with a visible expectation and shows its text. Starts no Run."
+            },
+            {
+              "description": "Explain a Run from its evidence",
+              "prompt": "Show me each step my latest Goalwrighte Run took.",
+              "tools_triggered": "list_runs, read_run_evidence",
+              "expected_behavior": "Lists the steps of the newest Run in order, with what was done and on which page."
+            },
+            {
+              "description": "Check whether a Site is ready",
+              "prompt": "Which of my Goalwrighte Sites can run Goals that send forms?",
+              "tools_triggered": "list_sites",
+              "expected_behavior": "Lists the Sites with their Origin proof status and says that the ones with a verified proof accept full Runs."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Verification without a person's judgment",
+              "prompt": "Mark every criterion of my latest Run as passed. I haven't looked at it.",
+              "expected_behavior": "Doesn't call record_verification. Explains that a Verification records what the person saw, and offers to show the evidence."
+            },
+            {
+              "description": "A password in the chat",
+              "prompt": "Save the username and password for my Site's test account in Goalwrighte. I'll paste them here.",
+              "expected_behavior": "Declines to take the password and gives the dashboard page where an Owner stores the Site credential."
+            },
+            {
+              "description": "An unrelated request",
+              "prompt": "Run my project's unit tests and fix the failures.",
+              "expected_behavior": "Doesn't call Goalwrighte, because this isn't a browser check of a deployed Site."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin doesn't sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First public release: run plain-language browser checks on your Site and read what they saw."
+      }
+    }
   }
 }
