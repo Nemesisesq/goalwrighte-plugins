@@ -8,7 +8,7 @@
   "license": "MIT",
   "keywords": ["qa", "uat", "testing", "browser", "acceptance"],
   "skills": "./skills/",
-  "mcpServers": "./.codex-mcp.json",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Goalwrighte",
     "shortDescription": "Plain-language browser QA",
